@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "Text-to-Speech API Collection",
+    "description": "Postman collection for testing the Node.js + Express Text-to-Speech backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5002"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Get Languages",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/languages",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "languages"]
+        }
+      }
+    },
+    {
+      "name": "Get All Voices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/voices",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "voices"]
+        }
+      }
+    },
+    {
+      "name": "Get Voices by Language (hi-IN)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/voices?language=hi-IN",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "voices"],
+          "query": [{ "key": "language", "value": "hi-IN" }]
+        }
+      }
+    },
+    {
+      "name": "Generate Speech (Valid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello, welcome to the Text-to-Speech application.\",\n  \"language\": \"en-US\",\n  \"voice\": \"en-US-AriaNeural\",\n  \"rate\": 1,\n  \"pitch\": 0,\n  \"format\": \"mp3\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    },
+    {
+      "name": "Generate Speech (Empty Text - 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"   \",\n  \"language\": \"en-US\",\n  \"voice\": \"en-US-AriaNeural\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    },
+    {
+      "name": "Generate Speech (Invalid Language - 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello\",\n  \"language\": \"xx-XX\",\n  \"voice\": \"en-US-AriaNeural\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    },
+    {
+      "name": "Generate Speech (Voice/Language Mismatch - 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello\",\n  \"language\": \"hi-IN\",\n  \"voice\": \"en-US-AriaNeural\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    }
+  ]
+}
